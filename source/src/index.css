@@ -26,3 +26,14 @@ body{font-family:var(--font-sans);color:#222;background:#fff;-webkit-font-smooth
 @keyframes charIn{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
 @media print{aside,nav{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@keyframes trimIn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes riseY{from{opacity:0;transform:translateY(76px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateX(-26px)}to{transform:none}}
+@keyframes settle{from{transform:scale(1.05) translateY(6px)}to{transform:none}}
+@keyframes echo{0%{opacity:0;transform:scale(1)}30%{opacity:.45}100%{opacity:0;transform:scale(1.18)}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes wmIn{from{transform:translateY(110px);letter-spacing:.09em}to{transform:none;letter-spacing:0}}
+@keyframes tagIn{from{opacity:0;letter-spacing:.39em}to{opacity:1;letter-spacing:.278em}}

@@ -67,23 +67,52 @@ const anim = (name, d = .9, delay = 0) => ({ animation: `${name} ${d}s ${E} ${de
 
 /* ---------- animated logo mark ---------- */
 const HEX = '430,0 755,150 755,405 430,490 105,405 105,150'
-function AnimMark({ dark }) {
-  const fg = dark ? '#fff' : '#0055A5', letters = dark ? '#1A4B8F' : '#fff'
-  const d = (n, delay) => ({ animation: `${n} .9s ${E} ${delay}s both` })
+const PANEL = '432,55 725,185 725,370 432,490'
+const TXT = "'Poppins',sans-serif"
+function LogoStage({ dark, label, note }) {
+  const [k, setK] = useState(0)
+  const u = dark ? 'd' : 'l'
+  const P = dark
+    ? { bg: 'radial-gradient(ellipse at 50% 38%, #1A4B8F 0%, #0E2D5A 72%)', frame: '#FFFFFF', hex: '#FFFFFF', letters: '#1A4B8F', wm: '#FFFFFF', tag: '#A6A9D5' }
+    : { bg: 'radial-gradient(ellipse at 50% 39%, #FFFFFF 0%, #D5E1F2 100%)', frame: '#0055A5', hex: '#0055A5', letters: '#FFFFFF', wm: '#0055A5', tag: '#1A4B8F' }
+  const A = (n, dur, delay) => ({ animation: n + ' ' + dur + 's cubic-bezier(.45,0,.25,1) ' + delay + 's both' })
+  const trim = (dur, delay) => ({ strokeDasharray: 1, ...A('trimIn', dur, delay) })
   return (
-    <svg viewBox="30 -25 805 570" className="h-40 mx-auto overflow-visible">
-      <defs><mask id={'cut' + (dark ? 'd' : 'l')} maskUnits="userSpaceOnUse" x="0" y="-30" width="900" height="600"><rect x="0" y="-30" width="900" height="600" fill="#fff" /><polygon points={HEX} fill="#000" stroke="#000" strokeWidth="36" strokeLinejoin="miter" /></mask></defs>
-      <g mask={`url(#cut${dark ? 'd' : 'l'})`}><path d="M45 75H818V530H45Z M85 115V490H778V115Z" fill={fg} fillRule="evenodd" style={{ animation: `wipe 1.3s ${E} .9s both` }} /></g>
-      <g style={{ transformOrigin: '430px 245px', ...d('scaleIn', 0) }}>
-        <polygon points={HEX} fill={fg} />
-        <polygon points="432,55 725,185 725,370 432,490" fill="#A6A9D5" style={d('fadeUp', .5)} />
-        <g fill={letters} style={d('fadeUp', .7)}>
-          <path d="M162 358V178H210L257 290L304 178H352V358H312V245L273 340H241L202 245V358Z" />
-          <path d="M395 358V178H490V215H437V250H478V285H437V358Z" />
-          <path d="M650.5 219.8A72 72 0 1 0 650.5 316.2" fill="none" stroke={letters} strokeWidth="42" />
-        </g>
-      </g>
-    </svg>
+    <div className="rounded-2xl overflow-hidden border border-black/10 bg-white">
+      <div className="relative aspect-video" style={{ background: P.bg }}>
+        <svg key={k} viewBox="0 0 1920 1080" className="absolute inset-0 w-full h-full">
+          <defs>
+            <clipPath id={'halo' + u}><rect x="0" y="-20" width="900" height="510" /></clipPath>
+            <mask id={'gap' + u} maskUnits="userSpaceOnUse" x="-50" y="-60" width="1000" height="680"><rect x="-50" y="-60" width="1000" height="680" fill="#fff" /><polygon points={HEX} fill="#000" stroke="#000" strokeWidth="36" strokeLinejoin="miter" clipPath={'url(#halo' + u + ')'} /></mask>
+            <clipPath id={'rise' + u}><rect x="0" y="-20" width="900" height="510" style={{ transformBox: 'fill-box', transformOrigin: 'bottom', ...A('growY', .55, .7) }} /></clipPath>
+            <clipPath id={'door' + u}><rect x="432" y="40" width="300" height="470" style={{ transformBox: 'fill-box', transformOrigin: 'left', ...A('growX', .6, 1.1) }} /></clipPath>
+            <clipPath id={'base' + u}><rect x="150" y="150" width="560" height="216" /></clipPath>
+            <clipPath id={'band' + u}><rect x="300" y="770" width="1320" height="92" /></clipPath>
+          </defs>
+          <g transform="translate(614.4 187) scale(.8)">
+            <g style={{ transformOrigin: '432px 260px', ...A('settle', 3, 0) }}>
+              <g mask={'url(#gap' + u + ')'}><path d="M65 95H798V510H65Z" fill="none" stroke={P.frame} strokeWidth="40" pathLength="1" style={trim(.95, .2)} /></g>
+              <g clipPath={'url(#rise' + u + ')'}><polygon points={HEX} fill={P.hex} style={{ filter: 'drop-shadow(0 22px 22px rgba(14,45,90,.28))' }} /></g>
+              <g style={A('drift', .7, 1.1)}><g clipPath={'url(#door' + u + ')'}><polygon points={PANEL} fill="#A6A9D5" /></g></g>
+              <g clipPath={'url(#base' + u + ')'}>
+                <path d="M162 358V178H210L257 290L304 178H352V358H312V245L273 340H241L202 245V358Z" fill={P.letters} style={A('riseY', .42, 1.4)} />
+                <path d="M395 358V178H490V215H437V250H478V285H437V358Z" fill={P.letters} style={A('riseY', .42, 1.5)} />
+              </g>
+              <path d="M650.5 219.8A72 72 0 1 0 650.5 316.2" fill="none" stroke={P.letters} strokeWidth="42" pathLength="1" style={trim(.55, 1.5)} />
+              <g style={A('fadeOut', .45, 1.0)}><g fill="none" stroke="#5AA0E6" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" style={{ filter: 'drop-shadow(0 0 10px rgba(90,160,230,.7))' }}>
+                <path d="M430 0L105 150V405L430 490" pathLength="1" style={trim(.95, 0)} /><path d="M430 0L755 150V405L430 490" pathLength="1" style={trim(.95, 0)} />
+              </g></g>
+              <polygon points={HEX} fill="none" stroke="#5AA0E6" strokeWidth="5" strokeLinejoin="round" style={{ transformOrigin: '430px 245px', ...A('echo', .9, .5) }} />
+            </g>
+          </g>
+          <g clipPath={'url(#band' + u + ')'}><text x="960" y="830" textAnchor="middle" fontSize="70" fontWeight="500" fill={P.wm} style={{ fontFamily: TXT, ...A('wmIn', .75, 2.0) }}>Modern Freight Company</text></g>
+          <line x1="760" y1="880" x2="1160" y2="880" stroke="#A6A9D5" strokeWidth="3" strokeLinecap="round" style={{ transformBox: 'fill-box', transformOrigin: 'center', ...A('growX', .65, 2.1) }} />
+          <text x="960" y="946" textAnchor="middle" fontSize="36" fontWeight="400" fill={P.tag} style={{ fontFamily: TXT, ...A('tagIn', .65, 2.35) }}>YOUR TRUSTED PARTNER</text>
+        </svg>
+        <button onClick={() => setK(k + 1)} className="absolute right-3 top-3 text-[11px] font-medium rounded-full px-3 py-1 bg-white/85 text-mfc border border-black/10 hover:bg-white cursor-pointer">▶ Replay</button>
+      </div>
+      <div className="px-4 py-3"><div className="text-sm font-semibold text-mfc">{label}</div><div className="text-xs text-ink/65 mt-1 leading-relaxed">{note}</div></div>
+    </div>
   )
 }
 
@@ -332,12 +361,12 @@ function Counter() {
 }
 
 function LogoAnim() {
-  const steps = [['0.0 s', 'Hexagon scales in from 82% with a soft fade.'], ['0.5 s', 'Lavender panel and letters rise in.'], ['0.9 s', 'Outer frame draws on around the hexagon.'], ['2.0 s', 'Wordmark and tagline fade up beneath.'], ['3.0–4.0 s', 'Calm hold. No movement.'], ['Exit', 'Clean fade (0.5 s). Never zoom or spin out.']]
+  const steps = [['0.2 – 1.15 s', 'Blue frame draws on around the mark. A gap is cut out around the hexagon so the two never touch.'], ['0.7 – 1.25 s', 'Hexagon rises from the bottom edge to the top with a soft shadow. A thin light-blue outline traces it and fades, and one echo ring expands.'], ['1.1 – 1.7 s', 'Lavender door panel opens left to right, drifting 26 px as it opens.'], ['1.4 – 2.05 s', 'M and F rise from a baseline clip, then the C arc draws on.'], ['2.0 – 3.0 s', 'Wordmark rises through a mask with tracking tightening, a centre-out rule draws, then YOUR TRUSTED PARTNER fades in with tracking tightening.'], ['3.0 – 4.0 s', 'Calm hold. The mark has been settling slowly from 105% to 100% since the start.']]
   return (
     <Section id="logoanim" num="07" title="Logo animation guidelines" intro="The logo reveal is the door opening: a hexagon, a frame that draws on, then the name. Every logo animation is calm, takes 3–4 seconds and ends on a clear hold." tone="grey">
       <div className="grid md:grid-cols-2 gap-4">
-        <Replay title="Logo C · light" h={260} note="Hexagon, panel, letters, frame draw-on."><AnimMark /></Replay>
-        <Replay title="Logo C · dark" dark h={260} note="Reversed on navy. Identical timing."><AnimMark dark /></Replay>
+        <LogoStage label="Logo C · light" note="White background with a soft blue radial. Blue frame and hexagon, white letters." />
+        <LogoStage dark label="Logo C · dark (reversed)" note="Navy background. White frame and hexagon, MFC Blue letters, white wordmark, lavender tagline. Identical timing." />
       </div>
       <H3>Timeline</H3>
       <div className="grid md:grid-cols-3 gap-3">
