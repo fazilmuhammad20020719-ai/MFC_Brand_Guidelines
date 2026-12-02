@@ -91,7 +91,7 @@ function LogoStage({ dark, label, note }) {
           </defs>
           <g transform="translate(614.4 187) scale(.8)">
             <g style={{ transformOrigin: '432px 260px', ...A('settle', 3, 0) }}>
-              <g mask={'url(#gap' + u + ')'}><path d="M65 95H798V510H65Z" fill="none" stroke={P.frame} strokeWidth="40" pathLength="1" style={trim(.95, .2)} /></g>
+              <g mask={'url(#gap' + u + ')'}><path d="M65 95H798V510H65V95H120" fill="none" stroke={P.frame} strokeWidth="40" pathLength="1" style={trim(.95, .2)} /></g>
               <g clipPath={'url(#rise' + u + ')'}><polygon points={HEX} fill={P.hex} style={{ filter: 'drop-shadow(0 22px 22px rgba(14,45,90,.28))' }} /></g>
               <g style={A('drift', .7, 1.1)}><g clipPath={'url(#door' + u + ')'}><polygon points={PANEL} fill="#A6A9D5" /></g></g>
               <g clipPath={'url(#base' + u + ')'}>
