@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@font-face{font-family:'Poppins';font-weight:300;src:url('./fonts/Poppins-Light.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:400;src:url('./fonts/Poppins-Regular.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:500;src:url('./fonts/Poppins-Medium.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:600;src:url('./fonts/Poppins-SemiBold.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:700;src:url('./fonts/Poppins-Bold.ttf') format('truetype');}
+@theme{
+  --font-sans:'Poppins',system-ui,'Segoe UI',Arial,sans-serif;
+  --color-mfc:#1A4B8F; --color-logo:#0055A5; --color-lav:#A6A9D5; --color-navy:#0E2D5A;
+  --color-ice:#E2E8FA; --color-ink:#222222; --color-amber:#F2A900;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:#222;background:#fff;-webkit-font-smoothing:antialiased}
+.ease-mfc{transition-timing-function:cubic-bezier(.65,0,.35,1)}
+.glass{background:rgba(255,255,255,.14);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 40px rgba(14,45,90,.25)}
+.glass-light{background:rgba(255,255,255,.6);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px rgba(14,45,90,.15)}
+.hex{clip-path:polygon(50% 0,100% 30%,100% 83%,50% 100%,0 83%,0 30%)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes maskRise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes track{from{opacity:0;letter-spacing:.5em}to{opacity:1;letter-spacing:.05em}}
+@keyframes blurIn{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:blur(0)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes drawLine{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}
+@keyframes sweep{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes charIn{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+@media print{aside,nav{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

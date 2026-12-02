@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 -25 805 570" >
+  <defs><clipPath id="haloClip"><rect x="0" y="-20" width="900" height="510"/></clipPath>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="-30" width="900" height="600"><rect x="0" y="-30" width="900" height="600" fill="#fff"/><polygon points="430,0 755,150 755,405 430,490 105,405 105,150" fill="#000" stroke="#000" stroke-width="36" stroke-linejoin="miter" clip-path="url(#haloClip)"/></mask></defs>
+  <g id="frame" fill="#0055A5" fill-rule="evenodd" mask="url(#cut)">
+    <path d="M45 75H818V530H45Z M85 115V490H778V115Z"/>
+  </g>
+  <g id="hexagon">
+    <polygon id="hex-body" points="430,0 755,150 755,405 430,490 105,405 105,150" fill="#0055A5"/>
+  </g>
+  <polygon id="panel" points="432,55 725,185 725,370 432,490" fill="#A6A9D5"/>
+  <g id="letters" fill="#FFFFFF">
+    <path id="letter-M" d="M162 358V178H210L257 290L304 178H352V358H312V245L273 340H241L202 245V358Z"/>
+    <path id="letter-F" d="M395 358V178H490V215H437V250H478V285H437V358Z"/>
+    <path id="letter-C" d="M650.5 219.8A72 72 0 1 0 650.5 316.2" fill="none" stroke="#FFFFFF" stroke-width="42"/>
+  </g>
+</svg>
