@@ -270,7 +270,7 @@ function Colour() {
 }
 
 function Type() {
-  const weights = [[300, 'Light', 'Large captions, subtle labels'], [400, 'Regular', 'Body text, lower-third titles'], [500, 'Medium', 'Lower-third names, UI labels'], [600, 'SemiBold', 'Headlines, stat numbers'], [700, 'Bold', 'Rare emphasis, big figures']]
+  const weights = [[300, 'Light', 'Large captions, subtle labels'], [400, 'Regular', 'Body text, lower-third titles'], [500, 'Medium', 'UI labels, wordmark'], [600, 'SemiBold', 'Headlines, stat numbers'], [700, 'Bold', 'Rare emphasis, big figures']]
   const glyph = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 & % + . , ! ? @ #'
   return (
     <Section id="type" num="04" title="Typography" intro="Poppins is the brand typeface (free, open font licence). The website uses it for headings and body. The logo wordmark is a separate humanist sans: never retype it." tone="grey">
@@ -302,8 +302,8 @@ function Hierarchy() {
     ['Display', 'Poppins SemiBold', '72–96 px', 'Hero statement, end-card headline', 'text-7xl font-semibold text-mfc', 'We are just a call away.'],
     ['Heading 1', 'Poppins SemiBold', '56–72 px', 'Section titles, video titles', 'text-5xl font-semibold text-mfc', 'Freight, delivered.'],
     ['Heading 2', 'Poppins SemiBold', '40–48 px', 'Sub-titles', 'text-3xl font-semibold text-mfc', 'Warehousing & Distribution'],
-    ['Lower-third name', 'Poppins Medium', '48 px', 'Speaker name', 'text-2xl font-medium text-mfc', 'Speaker Name'],
-    ['Lower-third title', 'Poppins Regular', '30–36 px', 'Job title, caption line', 'text-lg text-ink/70', 'General Manager, MFC'],
+    ['Lower-third name', 'Poppins SemiBold', '50 px', 'Speaker name', 'text-2xl font-semibold text-mfc', 'Speaker Name'],
+    ['Lower-third title', 'Poppins Regular', '27 px', 'Job title, caption line', 'text-lg text-logo', 'Job Title, Modern Freight Company'],
     ['Body', 'Poppins Regular', '48 px min on 1080p', 'Video body copy; 16 px on web', 'text-base text-ink', 'Located in Jebel Ali Free Zone, we offer 20,000+ pallet positions.'],
     ['Label / eyebrow', 'Poppins Medium, caps, +20% tracking', '24–28 px', 'Small tags and card headers', 'text-xs uppercase tracking-[.22em] font-medium text-logo', 'Our experience'],
     ['Stat figure', 'Poppins Bold', '160–220 px', 'Counter numbers', 'text-6xl font-bold text-mfc', '49+'],
@@ -438,20 +438,35 @@ function Transitions() {
 function Visuals() {
   return (
     <Section id="visuals" num="10" title="Supporting visual elements" intro="A small, consistent kit of shapes, lines, glass surfaces and icons.">
-      <H3>Glass surface</H3>
+      <H3>Glass lower third (our style)</H3>
+      <p className="text-sm text-ink/70 mb-4 max-w-2xl">The glass lower third is a sharp rectangle with a slim accent bar on the left and thin white lines on the top and bottom edges. No rounded corners, no heavy shadow.</p>
       <div className="grid md:grid-cols-2 gap-4">
-        <div className="rounded-2xl p-8 h-56 relative overflow-hidden flex items-end" style={{ background: 'linear-gradient(135deg,#0E2D5A,#1A4B8F)' }}>
-          <div className="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-lav/50 blur-2xl" /><div className="absolute left-10 top-5 w-40 h-40 rounded-full bg-logo blur-2xl" />
-          <div className="glass relative rounded-2xl p-5 w-full text-white"><div className="text-[10px] uppercase tracking-[.25em] text-lav">Dark glass</div><div className="font-semibold text-lg mt-1">Speaker Name</div><div className="text-sm text-white/75">Title, MFC</div></div>
-        </div>
-        <div className="rounded-2xl p-8 h-56 relative overflow-hidden flex items-end" style={{ background: 'linear-gradient(135deg,#E2E8FA,#fff)' }}>
-          <div className="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-lav/60 blur-2xl" /><div className="absolute left-10 top-5 w-40 h-40 rounded-full bg-logo/40 blur-2xl" />
-          <div className="glass-light relative rounded-2xl p-5 w-full text-mfc"><div className="text-[10px] uppercase tracking-[.25em] text-logo">Light glass</div><div className="font-semibold text-lg mt-1">Speaker Name</div><div className="text-sm text-ink/65">Title, MFC</div></div>
-        </div>
+        {[['light', 'Light glass', { bg: 'linear-gradient(135deg,#5B7FB8,#8E9BCB 55%,#B8BCE0)', tint: 'rgba(255,255,255,.52)', bar: '#0055A5', line: 'rgba(255,255,255,.75)', name: '#0E2D5A', title: '#0055A5', textShadow: 'none' }], ['dark', 'Dark glass', { bg: 'linear-gradient(135deg,#0E2D5A,#1A4B8F 60%,#0055A5)', tint: 'rgba(14,45,90,.58)', bar: '#5AA0E6', line: 'rgba(255,255,255,.55)', name: '#FFFFFF', title: '#E2E8FA', textShadow: '0 1px 6px rgba(0,0,0,.45)' }]].map(([k, label, c]) => (
+          <div key={k}>
+            <div className="rounded-2xl relative overflow-hidden h-60" style={{ background: c.bg }}>
+              <div className="absolute -left-10 top-0 w-72 h-72 rounded-full bg-logo blur-3xl opacity-80" />
+              <div className="absolute right-0 -top-10 w-72 h-72 rounded-full bg-lav blur-3xl opacity-60" />
+              <div className="absolute right-24 bottom-4 w-40 h-40 rounded-full bg-[#5AA0E6] blur-2xl opacity-40" />
+              <div className="absolute left-[7%] right-[12%] bottom-[14%]">
+                <div className="absolute -left-[7px] top-0 bottom-0 w-[6px]" style={{ background: c.bar }} />
+                <div className="relative px-6 py-5" style={{ background: c.tint, backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)' }}>
+                  <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: c.line }} />
+                  <div className="absolute inset-x-0 bottom-0 h-[2px]" style={{ background: c.line }} />
+                  <div className="font-semibold text-[26px] leading-tight" style={{ color: c.name, textShadow: c.textShadow }}>Speaker Name</div>
+                  <div className="text-[14px] mt-1" style={{ color: c.title, textShadow: c.textShadow }}>Job Title, Modern Freight Company</div>
+                </div>
+              </div>
+            </div>
+            <div className="text-xs font-semibold text-mfc mt-2">{label}</div>
+          </div>
+        ))}
       </div>
-      <ul className="grid md:grid-cols-2 gap-x-8 gap-y-1 text-sm text-ink/80 mt-4">
-        <li>· Backdrop blur 34–36 (video) / 18 px (web)</li><li>· Tint: white at 12–15% (dark) or 55–60% (light)</li><li>· 1 px white edge stroke at 35%</li><li>· Soft top highlight, no heavy shadows. Corner radius 16–24 px</li>
-      </ul>
+      <div className="rounded-2xl border border-black/10 bg-white mt-4 overflow-hidden">
+        <table className="w-full text-sm"><tbody>
+          {[['Shape', 'Sharp rectangle, no corner radius. 760 × 140 px at 1080p, left edge at x 132, 140 px above the bottom margin.'], ['Accent bar', '12 px wide on the left edge, a little taller than the card. Logo Blue on light, light blue #5AA0E6 on dark.'], ['Edge lines', '3 px white lines on the top and bottom edges (about 75% light, 55% dark). No full outline.'], ['Glass', 'Backdrop blur 34, tint white 52% (light) or Navy 58% (dark).'], ['Name', 'Poppins SemiBold 50 px. Navy on light, white on dark.'], ['Title', 'Poppins Regular 27 px. Logo Blue on light, Ice on dark.'], ['Motion', 'The card wipes in from left to right over 0.75 s and the bar grows first. Hold 3 s, then wipe out in reverse.']].map(([t, d]) => <tr key={t} className="border-b border-black/5 last:border-0"><td className="py-2.5 px-4 font-semibold text-mfc w-32 align-top">{t}</td><td className="py-2.5 px-4 text-ink/75">{d}</td></tr>)}
+        </tbody></table>
+      </div>
+      <p className="text-xs text-ink/60 mt-2">The same glass recipe is used on the stat counter card, services bar and end card panel. Only the proportions change.</p>
       <H3>Hexagon motif</H3>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[['Solid', 'bg-logo'], ['Lavender', 'bg-lav'], ['Navy', 'bg-navy']].map(([t, c]) => <div key={t} className="text-center"><div className={'hex w-24 h-24 mx-auto ' + c} /><div className="text-xs mt-2 text-ink/65">{t}</div></div>)}
